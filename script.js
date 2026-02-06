@@ -11,87 +11,104 @@ function getComputerChoice() {
         computerChoice = "scissors";
     }
     return computerChoice;
-}
+};
 
-function getHumanChoice() {
-    let input = prompt("Rock, Paper, or Scissors?: ");
-    let humanChoice = input.toLowerCase();
-    return humanChoice;
-}
+
 
 function playRound(humanChoice, computerChoice) {
-    let winnerAnnouncement;
+    console.log("Playing round. Human Choice: " + humanChoice);
+    console.log("Playing round. Comp Choice: " + computerChoice);
     if (humanChoice == computerChoice) {
-        winnerAnnouncement = "Tie! You both chose the same.";
-        ++humanScore;
-        ++computerScore;
+        console.log("Tie! You both chose the same.");
+        return
     }
-    else if (humanChoice == "rock") {
-        if (computerChoice == "scissors") {
-            winnerAnnouncement = "You win! Rock beats scissors!";
-            ++humanScore;
-        } 
-        else if (computerChoice == "paper") {
-            winnerAnnouncement = "You lose! Rock loses to paper.";
-            ++computerScore;
-        } 
-        
-        
-    }
-    else if (humanChoice == "paper") {
-        if (computerChoice == "rock") {
-            winnerAnnouncement = "You win! Paper beats rock!";
-            ++humanScore;
-        } 
-        else if (computerChoice == "scissors") {
-            winnerAnnouncement = "You lose! Paper loses to scissors.";
-            ++computerScore;
-        } 
-    }
-    else if (humanChoice == "scissors") {
-        if (computerChoice == "paper") {
-            winnerAnnouncement = "You win! Scissors beats paper!";
-            ++humanScore;
-        } 
-        else if (computerChoice == "rock") {
-            winnerAnnouncement = "You lose! Scissors loses to rock.";
-            ++computerScore;
-        } 
-    }
+    switch (humanChoice) {
+        case 'rock':
+            switch(computerChoice) {
+                case 'scissors':
+                    console.log("You win! Rock beats scissors!");
+                    ++humanScore;
+                    break;
+                case 'paper':
+                    console.log("You lose! Rock loses to paper.");
+                    ++computerScore;
+                    break;
+            };
+            break;
 
-    console.log(winnerAnnouncement);
-    console.log("Score: Human - " + humanScore + " | Computer - " + computerScore);
+        case 'paper':
+            switch(computerChoice) {
+                case 'rock':
+                    console.log("You win! Paper beats rock!");
+                    ++humanScore;
+                    break;
+                case 'scissors':
+                    console.log("You lose! Paper loses to scissors.");
+                    ++computerScore;
+                    break;
+            };
+            break;
+
+        case 'scissors':
+            switch(computerChoice) {
+                case 'paper':
+                    console.log("You win! Scissors beats paper!");
+                    ++humanScore;
+                    break;
+                case 'rock':
+                    console.log("You lose! Scissors loses to rock.");
+                    ++computerScore;
+                    break;
+            };
+            break;
+    };
     return;
     
-}
+};
+
+
+function announceWinner() {
+    console.log("Score: Human - " + humanScore + " | Computer - " + computerScore);
+    if (round == 5) {
+        if (humanScore > computerScore) {
+            overallWinnerAnnouncement = "You are the overall winner!";
+        }
+        else if (humanScore < computerScore) {
+            overallWinnerAnnouncement = "The computer is the overall winner!";
+        }
+        else {
+            overallWinnerAnnouncement = "You both have the the same overall score. Care for a rematch?";
+        }
+        console.log(overallWinnerAnnouncement);
+        return;
+    }
+};
+
+function handleClick(event) {
+    let input = event.target.id;
+    console.log("target " + input);
+    playRound(input, getComputerChoice());
+    round++;
+    announceWinner();
+    if (round == 5) {
+        choices.removeEventListener('click', handleClick);
+        console.log("END OF GAME")
+    }
+};
 
 function playGame() {
-    let overallWinnerAnnouncement;
-    console.log("==== ROUND 1 ====")
-    playRound(getHumanChoice(), getComputerChoice());
-    console.log("==== ROUND 2 ====")
-    playRound(getHumanChoice(), getComputerChoice());
-    console.log("==== ROUND 3 ====")
-    playRound(getHumanChoice(), getComputerChoice());
-    console.log("==== ROUND 4 ====")
-    playRound(getHumanChoice(), getComputerChoice());
-    console.log("==== ROUND 5 ====")
-    playRound(getHumanChoice(), getComputerChoice());
-
-    if (humanScore > computerScore) {
-        overallWinnerAnnouncement = "You are the overall winner!";
-    }
-    else if (humanScore < computerScore) {
-        overallWinnerAnnouncement = "The computer is the overall winner!";
-    }
-    else {
-        overallWinnerAnnouncement = "You both have the the same overall score. Care for a rematch?";
-    }
-    console.log(overallWinnerAnnouncement);
+    const choices = document.querySelector("#choices");
+    choices.addEventListener("click", handleClick);
     return;
-}
 
+};
+
+let round = 0;
 let humanScore = 0;
 let computerScore = 0;
+let overallWinnerAnnouncement;
+
 
 playGame();
+
+//announceWinner();
