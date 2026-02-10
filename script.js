@@ -14,23 +14,28 @@ function getComputerChoice() {
 };
 
 
+function changeText(node, text) {
+    node.textContent = text;
+    return;
+};
+
 
 function playRound(humanChoice, computerChoice) {
-    console.log("Playing round. Human Choice: " + humanChoice);
-    console.log("Playing round. Comp Choice: " + computerChoice);
+    changeText(roundText, "Playing Round " + round);
+    changeText(choiceText, "You chose " + humanChoice.toUpperCase() + ". Computer chose " + computerChoice.toUpperCase() + ".");
     if (humanChoice == computerChoice) {
-        console.log("Tie! You both chose the same.");
+        changeText(winnerText, "Tie! You both chose the same.");
         return
     }
     switch (humanChoice) {
         case 'rock':
             switch(computerChoice) {
                 case 'scissors':
-                    console.log("You win! Rock beats scissors!");
+                    changeText(winnerText, "You win! Rock beats scissors!");
                     ++humanScore;
                     break;
                 case 'paper':
-                    console.log("You lose! Rock loses to paper.");
+                    changeText(winnerText, "You lose! Rock loses to paper.");
                     ++computerScore;
                     break;
             };
@@ -39,11 +44,11 @@ function playRound(humanChoice, computerChoice) {
         case 'paper':
             switch(computerChoice) {
                 case 'rock':
-                    console.log("You win! Paper beats rock!");
+                    changeText(winnerText, "You win! Paper beats rock!");
                     ++humanScore;
                     break;
                 case 'scissors':
-                    console.log("You lose! Paper loses to scissors.");
+                    changeText(winnerText, "You lose! Paper loses to scissors.");
                     ++computerScore;
                     break;
             };
@@ -52,11 +57,12 @@ function playRound(humanChoice, computerChoice) {
         case 'scissors':
             switch(computerChoice) {
                 case 'paper':
-                    console.log("You win! Scissors beats paper!");
+                    changeText(winnerText, "You win! Scissors beats paper!");
                     ++humanScore;
                     break;
                 case 'rock':
-                    console.log("You lose! Scissors loses to rock.");
+                    console.log();
+                    changeText(winnerText, "You lose! Scissors loses to rock.");
                     ++computerScore;
                     break;
             };
@@ -68,31 +74,28 @@ function playRound(humanChoice, computerChoice) {
 
 
 function announceWinner() {
-    console.log("Score: Human - " + humanScore + " | Computer - " + computerScore);
+    changeText(scoreText, "Score: Human - " + humanScore + " | Computer - " + computerScore);
     if (round == 5) {
         if (humanScore > computerScore) {
-            overallWinnerAnnouncement = "You are the overall winner!";
+            changeText(overallWinnerText, "You are the overall winner! -END OF GAME-");
         }
         else if (humanScore < computerScore) {
-            overallWinnerAnnouncement = "The computer is the overall winner!";
+            changeText(overallWinnerText, "The computer is the overall winner! -END OF GAME-");
         }
         else {
-            overallWinnerAnnouncement = "You both have the the same overall score. Care for a rematch?";
+            changeText(overallWinnerText, "You both have the the same overall score. Care for a rematch? -END OF GAME-");
         }
-        console.log(overallWinnerAnnouncement);
         return;
     }
 };
 
 function handleClick(event) {
     let input = event.target.id;
-    console.log("target " + input);
+    ++round;
     playRound(input, getComputerChoice());
-    round++;
     announceWinner();
     if (round == 5) {
         choices.removeEventListener('click', handleClick);
-        console.log("END OF GAME")
     }
 };
 
@@ -103,12 +106,30 @@ function playGame() {
 
 };
 
+
 let round = 0;
 let humanScore = 0;
 let computerScore = 0;
 let overallWinnerAnnouncement;
 
+const divResults = document.createElement("div");
+
+const roundText = document.createElement("p");
+const choiceText = document.createElement("p");
+const winnerText = document.createElement("p");
+
+const scoreText = document.createElement("p");
+const overallWinnerText = document.createElement("p");
+
+
+document.body.appendChild(divResults);
+
+divResults.appendChild(roundText);
+divResults.appendChild(choiceText);
+divResults.appendChild(winnerText);
+
+divResults.appendChild(scoreText);
+divResults.appendChild(overallWinnerText);
+
 
 playGame();
-
-//announceWinner();
